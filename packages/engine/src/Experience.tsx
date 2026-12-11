@@ -55,7 +55,8 @@ export function ExperienceScene() {
   // Fog starts very near to hide everything at dawn, slowly reveals horizon
   const initialFogFar = 10;
 
-  useFrame((_, delta) => {
+  useFrame((_, rawDelta) => {
+    const delta = Math.max(0, rawDelta);
     if (fogRef.current) {
       if (state === 'ARRIVAL') {
         fogRef.current.far = THREE.MathUtils.lerp(fogRef.current.far, targetFogFar, delta * 0.1);
